@@ -1,0 +1,41 @@
+.navbar {
+    background: #071A2B;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: white;
+    text-decoration: none;
+
+    padding: 10px 14px;
+    border-radius: 12px;
+
+    transition:all 0.3s ease;
+    font-size: 15px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.navbar a i {
+    color: white;
+    font-size: 16px;
+}
+
+.navbar a:hover {
+    background: hsl(195, 93%, 27%);
+}
+
+.navbar a.active {
+    background:#087ea4;
+    color: white;
+
+    box-shadow:0 0 12px rgba(8, 126, 164, 0.5);
+
+}

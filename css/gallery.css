@@ -1,0 +1,410 @@
+/* =========================
+   GALLERY
+========================= */
+
+.gallery {
+    width: 100%;
+
+    padding: 90px 5%;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        135deg,
+        #dfe6ec,
+        #eef2f5,
+        #cfd9e2
+    );
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   GALLERY TITLE
+========================= */
+
+.gallery > h2 {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+
+    margin: 0 0 15px;
+
+    line-height: 1.2;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+
+/* Silver Line */
+
+.gallery > h2::after {
+    content: "";
+
+    display: block;
+
+    width: 65px;
+    height: 3px;
+
+    margin: 14px auto 0;
+
+    background: #c4ccd3;
+
+    border-radius: 10px;
+}
+
+
+/* =========================
+   GALLERY DESCRIPTION
+========================= */
+
+.gallery > p {
+    position: relative;
+    z-index: 2;
+
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    font-size: 1rem;
+
+    line-height: 1.8;
+
+    color: #334b5f;
+}
+
+
+/* =========================
+   MAIN GALLERY BOX
+========================= */
+
+.gallery-container {
+    position: relative;
+
+    max-width: 1100px;
+
+    height: 560px;
+
+    margin: 45px auto 0;
+
+    padding: 40px;
+
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow:
+        0 25px 60px rgba(18, 59, 93, 0.15);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transform-style: preserve-3d;
+
+    perspective: 1200px;
+}
+
+
+/* =========================
+   GALLERY ITEM
+========================= */
+
+.gallery-item {
+    position: absolute;
+
+    width: 220px;
+    height: 320px;
+
+    left: 50%;
+    top: 50%;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    transform-style: preserve-3d;
+
+    transform:
+        translate(-50%, -50%)
+        rotateY(var(--rotate))
+        translateZ(var(--radius));
+
+    box-shadow:
+        0 20px 45px rgba(16, 47, 74, 0.25);
+
+    transition:
+        transform 0.8s ease,
+        opacity 0.8s ease,
+        filter 0.8s ease;
+}
+
+
+/* =========================
+   GALLERY IMAGE
+========================= */
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.5s ease,
+        filter 0.5s ease;
+}
+
+
+/* =========================
+   IMAGE HOVER
+========================= */
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+
+    filter: brightness(0.78);
+}
+
+
+/* =========================
+   IMAGE INFORMATION
+========================= */
+
+.gallery-item::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 45%;
+
+    background: linear-gradient(
+        to top,
+        rgba(10, 35, 55, 0.90),
+        rgba(10, 35, 55, 0.45),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   GALLERY TEXT
+========================= */
+
+.gallery-item .gallery-caption {
+    position: absolute;
+
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+
+    z-index: 3;
+
+    color: #ffffff;
+
+    text-align: left;
+}
+
+
+/* Caption Title */
+
+.gallery-item .gallery-caption h3 {
+    margin: 0 0 6px;
+
+    color: #ffffff;
+
+    font-size: 1.15rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* Caption Text */
+
+.gallery-item .gallery-caption p {
+    margin: 0;
+
+    color: #dce5eb;
+
+    font-size: 0.82rem;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   GALLERY BUTTONS
+========================= */
+
+.gallery-btn {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 10;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+
+    border-radius: 50%;
+
+    background: #123b5d;
+
+    color: #ffffff;
+
+    font-size: 1.4rem;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Previous */
+
+.gallery-prev {
+    left: 18px;
+}
+
+
+/* Next */
+
+.gallery-next {
+    right: 18px;
+}
+
+
+/* Button Hover */
+
+.gallery-btn:hover {
+    background: #1d5275;
+
+    box-shadow:
+        0 8px 20px rgba(18, 59, 93, 0.30);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .gallery {
+        padding: 70px 15px;
+    }
+
+    .gallery > h2 {
+        font-size: 2rem;
+    }
+
+    .gallery > p {
+        font-size: 0.92rem;
+
+        line-height: 1.7;
+    }
+
+    .gallery-container {
+        height: 450px;
+
+        padding: 20px;
+
+        border-radius: 22px;
+    }
+
+    .gallery-item {
+        width: 170px;
+
+        height: 250px;
+    }
+
+    .gallery-btn {
+        width: 42px;
+        height: 42px;
+
+        font-size: 1.2rem;
+    }
+
+    .gallery-prev {
+        left: 8px;
+    }
+
+    .gallery-next {
+        right: 8px;
+    }
+
+    .gallery-item .gallery-caption {
+        left: 13px;
+        right: 13px;
+        bottom: 13px;
+    }
+
+    .gallery-item .gallery-caption h3 {
+        font-size: 1rem;
+    }
+
+    .gallery-item .gallery-caption p {
+        font-size: 0.75rem;
+    }
+}
+/* =========================
+   ZOOMED IMAGE
+========================= */
+
+.gallery-item.zoomed {
+    transform:
+        translate(-50%, -50%)
+        rotateY(0deg)
+        translateZ(0)
+        scale(1.18);
+
+    z-index: 20;
+
+    opacity: 1 !important;
+
+    filter: none !important;
+
+    box-shadow:
+        0 30px 70px rgba(16, 47, 74, 0.35);
+}
