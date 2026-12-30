@@ -41,17 +41,21 @@
 }
 @media (max-width: 768px) {
 
-    header {
-        padding: 15px 5%;
-    }
-
-    header nav {
+    .navbar {
+        display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px 18px;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 5%;
     }
 
-    header nav a {
+    .navbar a {
+        font-size: 13px;
+        padding: 9px 11px;
+    }
+
+    .navbar a i {
         font-size: 14px;
     }
 
