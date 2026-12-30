@@ -39,24 +39,49 @@
     box-shadow:0 0 12px rgba(8, 126, 164, 0.5);
 
 }
+
 @media (max-width: 768px) {
 
-    .navbar {
+    header {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
+        justify-content: space-between;
         align-items: center;
-        gap: 8px;
-        padding: 12px 5%;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    header > img {
+        width: 90px;
+        height: auto;
+    }
+
+    .booking-btn {
+        padding: 10px 15px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .navbar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px 5px;
+        justify-items: center;
     }
 
     .navbar a {
-        font-size: 13px;
-        padding: 9px 11px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 8px 3px;
+        font-size: 12px;
+        text-align: center;
     }
 
     .navbar a i {
-        font-size: 14px;
+        font-size: 16px;
     }
-
 }
