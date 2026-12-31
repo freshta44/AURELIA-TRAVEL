@@ -39,3 +39,34 @@
     box-shadow:0 0 12px rgba(8, 126, 164, 0.5);
 
 }
+
+@media (max-width: 768px) {
+
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    header > img {
+        width: 90px;
+        height: auto;
+    }
+
+    .booking-btn {
+        padding: 10px 15px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .navbar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px 5px;
+        justify-items: center;
+    }
+}
